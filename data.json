@@ -1,0 +1,138 @@
+{
+  "app_id": "aigen-1776733890128",
+  "document_version": 1,
+  "sections": {
+    "app_settings": {
+      "background_color": {
+        "type": "color",
+        "label": "Page Background Color",
+        "value": "#1e3028"
+      },
+      "panel_color": {
+        "type": "color",
+        "label": "Panel / Table Background Color",
+        "value": "#253529"
+      },
+      "cream_color": {
+        "type": "color",
+        "label": "Cream / Text Color",
+        "value": "#ECE7D5"
+      },
+      "accent_green": {
+        "type": "color",
+        "label": "Accent Green (bulk label)",
+        "value": "#A8C37E"
+      },
+      "strike_red": {
+        "type": "color",
+        "label": "Strikethrough Color",
+        "value": "#c8200e"
+      },
+      "bulk_border_color": {
+        "type": "color",
+        "label": "Bulk Box Border Color",
+        "value": "#4e7a5a"
+      },
+      "price_text_color": {
+        "type": "color",
+        "label": "Price Text Color (in cells)",
+        "value": "#1e2a20"
+      },
+      "background_video": {
+        "type": "url",
+        "label": "Background Video URL",
+        "value": "https://skoop-general.s3.us-east-1.amazonaws.com/1776730367589-template_blank_tiers.mp4"
+      },
+      "overlay_show_time": {
+        "type": "number",
+        "label": "Overlay Appear Time (seconds into video)",
+        "value": 5.5
+      }
+    },
+    "header": {
+      "icon": {
+        "type": "file",
+        "label": "Header Icon",
+        "value": "assets/logos/QR_Icon_White.png",
+        "meta": {
+          "accepted_formats": ["png", "jpg", "svg", "webp"],
+          "path": "assets/logos/"
+        }
+      }
+    },
+    "column_sizes": {
+      "type": "collection",
+      "label": "Column Size Headers",
+      "item_schema": {
+        "id": { "type": "text", "label": "ID" },
+        "is_fraction": { "type": "boolean", "label": "Display as Fraction" },
+        "numerator": { "type": "text", "label": "Numerator (fractions only)" },
+        "denominator": { "type": "text", "label": "Denominator (fractions only)" },
+        "plain_label": { "type": "text", "label": "Plain Text Label (non-fractions)" }
+      },
+      "value": [
+        { "id": "col_a1b2c3", "is_fraction": true,  "numerator": "1", "denominator": "8", "plain_label": "" },
+        { "id": "col_d4e5f6", "is_fraction": true,  "numerator": "1", "denominator": "4", "plain_label": "" },
+        { "id": "col_g7h8i9", "is_fraction": true,  "numerator": "1", "denominator": "2", "plain_label": "" },
+        { "id": "col_j1k2l3", "is_fraction": false, "numerator": "",  "denominator": "",  "plain_label": "OZ" }
+      ]
+    },
+    "tiers": {
+      "type": "collection",
+      "label": "Tier Rows",
+      "item_schema": {
+        "id": { "type": "text", "label": "ID" },
+        "tier_number": { "type": "text", "label": "Tier Number Label" },
+        "col1_regular_price": { "type": "number", "label": "Column 1 Regular Price", "meta": { "format": "currency" } },
+        "col1_sale_price":    { "type": "number", "label": "Column 1 Sale Price",    "meta": { "format": "currency" } },
+        "col2_regular_price": { "type": "number", "label": "Column 2 Regular Price", "meta": { "format": "currency" } },
+        "col2_sale_price":    { "type": "number", "label": "Column 2 Sale Price",    "meta": { "format": "currency" } },
+        "col3_regular_price": { "type": "number", "label": "Column 3 Regular Price", "meta": { "format": "currency" } },
+        "col3_sale_price":    { "type": "number", "label": "Column 3 Sale Price",    "meta": { "format": "currency" } },
+        "col4_regular_price": { "type": "number", "label": "Column 4 Regular Price", "meta": { "format": "currency" } },
+        "col4_sale_price":    { "type": "number", "label": "Column 4 Sale Price",    "meta": { "format": "currency" } }
+      },
+      "value": [
+        {
+          "id": "tier_m1n2o3",
+          "tier_number": "1",
+          "col1_regular_price": 25,  "col1_sale_price": 22,
+          "col2_regular_price": 45,  "col2_sale_price": 40,
+          "col3_regular_price": 75,  "col3_sale_price": 70,
+          "col4_regular_price": 140, "col4_sale_price": 120
+        },
+        {
+          "id": "tier_p4q5r6",
+          "tier_number": "2",
+          "col1_regular_price": 20,  "col1_sale_price": 18,
+          "col2_regular_price": 35,  "col2_sale_price": 30,
+          "col3_regular_price": 65,  "col3_sale_price": 60,
+          "col4_regular_price": 120, "col4_sale_price": 100
+        },
+        {
+          "id": "tier_s7t8u9",
+          "tier_number": "3",
+          "col1_regular_price": 15,  "col1_sale_price": 13,
+          "col2_regular_price": 30,  "col2_sale_price": 25,
+          "col3_regular_price": 55,  "col3_sale_price": 50,
+          "col4_regular_price": 100, "col4_sale_price": 90
+        }
+      ]
+    },
+    "bulk_boxes": {
+      "type": "collection",
+      "label": "Bulk Pricing Boxes",
+      "item_schema": {
+        "id": { "type": "text", "label": "ID" },
+        "label_line1":    { "type": "text",   "label": "Label Line 1" },
+        "label_line2":    { "type": "text",   "label": "Label Line 2" },
+        "half_oz_price":  { "type": "number", "label": "Half-Oz Price",  "meta": { "format": "currency" } },
+        "oz_price":       { "type": "number", "label": "Oz Price",       "meta": { "format": "currency" } }
+      },
+      "value": [
+        { "id": "bulk_a1b2c3", "label_line1": "BULK",    "label_line2": "100",  "half_oz_price": 45, "oz_price": 80 },
+        { "id": "bulk_d4e5f6", "label_line1": "REGULAR", "label_line2": "BULK", "half_oz_price": 50, "oz_price": 90 }
+      ]
+    }
+  }
+}

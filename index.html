@@ -53,8 +53,18 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #1e3028;
       font-family: 'Geomanist', 'Arial Black', sans-serif;
+    }
+
+    /* ─── APP CONTAINER (hidden until data is loaded) ───────── */
+    #app-container {
+      width: 1920px;
+      height: 1080px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #app-container.loaded {
+      opacity: 1;
     }
 
     /* ─── BACKGROUND VIDEO ─────────────────────────────────── */
@@ -89,7 +99,6 @@
     .tiers-table-outer {
       width: 1820px;
       border-radius: 24px;
-      background: #253529;
       padding: 9px;
       overflow: hidden;
     }
@@ -100,14 +109,12 @@
       border-radius: 15px;
       border: 3px solid rgba(255,255,255,0.78);
       overflow: hidden;
-      background: #253529;
     }
 
     /* Header Row */
     .table-header {
       display: flex;
       height: 82px;
-      background: #253529;
       border-bottom: 2.5px solid rgba(255,255,255,0.75);
     }
 
@@ -132,7 +139,7 @@
       justify-content: center;
       font-size: 42px;
       font-weight: 700;
-      color: #ECE7D5;
+      color: var(--cream-color);
       letter-spacing: 0.01em;
       border-left: 2.5px solid rgba(255,255,255,0.75);
     }
@@ -144,7 +151,7 @@
       align-items: baseline;
       font-family: 'Geomanist', 'Arial Black', sans-serif;
       font-weight: 700;
-      color: #ECE7D5;
+      color: var(--cream-color);
       line-height: 1;
       font-size: 40px;
     }
@@ -183,8 +190,8 @@
       font-size: 152px;
       font-weight: 900;
       font-style: italic;
-      color: #ECE7D5;
-      background: #253529;
+      color: var(--cream-color);
+      background: var(--panel-color);
       flex-shrink: 0;
       line-height: 1;
       overflow: visible;
@@ -193,7 +200,7 @@
     .prices-row {
       flex: 1;
       display: flex;
-      background: #ECE7D5;
+      background: var(--cream-color);
     }
 
     .price-cell {
@@ -216,7 +223,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid #253529;
+      border: 2.5px solid var(--panel-color);
       border-radius: 999px;
       padding: 7px 20px 7px 16px;
       white-space: nowrap;
@@ -227,7 +234,7 @@
       display: inline-flex;
       align-items: baseline;
       font-weight: 700;
-      color: #1e2a20;
+      color: var(--price-text-color);
     }
 
     .strike-badge-dollar {
@@ -248,7 +255,7 @@
       left: -6%;
       width: 112%;
       height: 4px;
-      background: #c8200e;
+      background: var(--strike-red);
       border-radius: 2px;
       transform: rotate(-22deg);
     }
@@ -257,7 +264,7 @@
     .sale-price {
       display: inline-flex;
       align-items: baseline;
-      color: #1e2a20;
+      color: var(--price-text-color);
       font-weight: 900;
       font-style: italic;
       line-height: 1;
@@ -290,8 +297,8 @@
     .bulk-box {
       flex: 1;
       height: 175px;
-      background: #253529;
-      border: 3px solid #4e7a5a;
+      background: var(--panel-color);
+      border: 3px solid var(--bulk-border-color);
       border-radius: 18px;
       display: flex;
       align-items: center;
@@ -304,7 +311,7 @@
       font-size: 60px;
       font-weight: 900;
       font-style: italic;
-      color: #A8C37E;
+      color: var(--accent-green);
       line-height: 1.05;
       text-transform: uppercase;
       text-align: left;
@@ -314,7 +321,7 @@
     .bulk-price-group {
       display: inline-flex;
       align-items: baseline;
-      color: #ECE7D5;
+      color: var(--cream-color);
       font-weight: 900;
       font-style: italic;
       line-height: 1;
@@ -357,151 +364,162 @@
 </head>
 <body>
 
-  <!-- Template video as background (includes intro animation → FLOWER TIERS backdrop) -->
-  <video id="bgVideo" autoplay muted playsinline>
-    <source src="https://skoop-general.s3.us-east-1.amazonaws.com/1776730367589-template_blank_tiers.mp4" type="video/mp4">
-  </video>
+  <div id="app-container">
+    <!-- Background video -->
+    <video id="bgVideo" autoplay muted playsinline></video>
 
-  <!-- Product data overlay (slides in after intro) -->
-  <div id="productOverlay">
-
-    <!-- ─── OUTER DARK FRAME → INNER WHITE BORDER → CELLS ──── -->
-    <div class="tiers-table-outer">
-      <div class="tiers-table">
-
-        <!-- Header Row -->
-        <div class="table-header">
-          <div class="header-icon-cell">
-            <img src="assets/logos/QR_Icon_White.png" alt="QR">
-          </div>
-          <div class="header-size-cell"><span class="frac"><span class="frac-num">1</span><span class="frac-slash">/</span><span class="frac-den">8</span></span></div>
-          <div class="header-size-cell"><span class="frac"><span class="frac-num">1</span><span class="frac-slash">/</span><span class="frac-den">4</span></span></div>
-          <div class="header-size-cell"><span class="frac"><span class="frac-num">1</span><span class="frac-slash">/</span><span class="frac-den">2</span></span></div>
-          <div class="header-size-cell">OZ</div>
+    <!-- Product data overlay (slides in after intro) -->
+    <div id="productOverlay">
+      <div class="tiers-table-outer">
+        <div class="tiers-table">
+          <div class="table-header" id="tableHeader"></div>
+          <div id="tiersBody"></div>
         </div>
-
-        <!-- Tier 1 -->
-        <div class="tier-row">
-          <div class="tier-num-cell">1</div>
-          <div class="prices-row">
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">25</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">22</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">45</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">40</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">75</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">70</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">140</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">120</span></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tier 2 -->
-        <div class="tier-row">
-          <div class="tier-num-cell">2</div>
-          <div class="prices-row">
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">20</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">18</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">35</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">30</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">65</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">60</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">120</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">100</span></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tier 3 -->
-        <div class="tier-row">
-          <div class="tier-num-cell">3</div>
-          <div class="prices-row">
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">15</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">13</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">30</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">25</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">55</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">50</span></span>
-            </div>
-            <div class="price-cell">
-              <span class="strike-badge"><span class="strike-badge-inner"><span class="strike-badge-dollar">$</span><span class="strike-badge-amount">100</span></span></span>
-              <span class="sale-price"><sup>$</sup><span class="sale-price-amount">90</span></span>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- end .tiers-table -->
-    </div><!-- end .tiers-table-outer -->
-
-    <!-- ─── BULK PRICING BOXES ───────────────────────────── -->
-    <div class="bulk-row">
-
-      <div class="bulk-box">
-        <div class="bulk-label">BULK<br>100</div>
-        <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">45</span><span class="bulk-price-unit">½</span></span>
-        <span class="bulk-divider">|</span>
-        <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">80</span><span class="bulk-price-unit">oz</span></span>
       </div>
-
-      <div class="bulk-box">
-        <div class="bulk-label">REGULAR<br>BULK</div>
-        <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">50</span><span class="bulk-price-unit">½</span></span>
-        <span class="bulk-divider">|</span>
-        <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">90</span><span class="bulk-price-unit">oz</span></span>
-      </div>
-
-    </div><!-- end .bulk-row -->
-
-  </div><!-- end #productOverlay -->
+      <div class="bulk-row" id="bulkRow"></div>
+    </div>
+  </div>
 
   <script>
-    const video = document.getElementById('bgVideo');
-    const overlay = document.getElementById('productOverlay');
-    let shown = false;
-
-    video.addEventListener('timeupdate', function () {
-      if (video.currentTime >= 5.5 && !shown) {
-        shown = true;
-        overlay.classList.add('visible');
+    async function loadAppData() {
+      try {
+        const response = await fetch('data.json');
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.error('Failed to load app data:', error);
+        return null;
       }
-    });
+    }
 
-    video.addEventListener('ended', function () {
-      overlay.style.transition = 'none';
-      overlay.classList.remove('visible');
-      shown = false;
+    function buildFracHTML(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-slash">/</span><span class="frac-den">${den}</span></span>`;
+    }
 
-      requestAnimationFrame(() => {
+    function buildPriceCell(regular, sale, isFirst) {
+      const borderClass = isFirst ? ' price-cell-first' : '';
+      return `
+        <div class="price-cell${borderClass}">
+          <span class="strike-badge">
+            <span class="strike-badge-inner">
+              <span class="strike-badge-dollar">$</span>
+              <span class="strike-badge-amount">${regular}</span>
+            </span>
+          </span>
+          <span class="sale-price"><sup>$</sup><span class="sale-price-amount">${sale}</span></span>
+        </div>`;
+    }
+
+    async function init() {
+      const data = await loadAppData();
+      if (!data) return;
+
+      const settings   = data.sections.app_settings;
+      const header     = data.sections.header;
+      const colSizes   = data.sections.column_sizes.value;
+      const tiers      = data.sections.tiers.value;
+      const bulkBoxes  = data.sections.bulk_boxes.value;
+
+      // ── Apply CSS custom properties from data ────────────────
+      const root = document.documentElement;
+      root.style.setProperty('--panel-color',      settings.panel_color.value);
+      root.style.setProperty('--cream-color',      settings.cream_color.value);
+      root.style.setProperty('--accent-green',     settings.accent_green.value);
+      root.style.setProperty('--strike-red',       settings.strike_red.value);
+      root.style.setProperty('--bulk-border-color',settings.bulk_border_color.value);
+      root.style.setProperty('--price-text-color', settings.price_text_color.value);
+
+      // Background color applied directly to body (not behind app-container opacity)
+      document.body.style.background = settings.background_color.value;
+
+      // Background-color of table outer (panel color)
+      document.querySelector('.tiers-table-outer').style.background = settings.panel_color.value;
+      document.querySelector('.tiers-table').style.background       = settings.panel_color.value;
+      document.querySelector('.table-header').style.background      = settings.panel_color.value;
+
+      // ── Video source ─────────────────────────────────────────
+      const video = document.getElementById('bgVideo');
+      video.src   = settings.background_video.value;
+
+      // ── Header row ───────────────────────────────────────────
+      const tableHeader = document.getElementById('tableHeader');
+      const iconSrc = header.icon?.value || '';
+      tableHeader.innerHTML = `
+        <div class="header-icon-cell">
+          <img src="${iconSrc}" alt="icon">
+        </div>
+        ${colSizes.map(col => {
+          const label = col.is_fraction
+            ? buildFracHTML(col.numerator, col.denominator)
+            : col.plain_label;
+          return `<div class="header-size-cell">${label}</div>`;
+        }).join('')}`;
+
+      // ── Tier rows ─────────────────────────────────────────────
+      const tiersBody = document.getElementById('tiersBody');
+      const priceKeys = [
+        ['col1_regular_price', 'col1_sale_price'],
+        ['col2_regular_price', 'col2_sale_price'],
+        ['col3_regular_price', 'col3_sale_price'],
+        ['col4_regular_price', 'col4_sale_price']
+      ];
+
+      tiersBody.innerHTML = tiers.map(tier => {
+        const cells = priceKeys.map((keys, i) =>
+          buildPriceCell(tier[keys[0]], tier[keys[1]], i === 0)
+        ).join('');
+        return `
+          <div class="tier-row">
+            <div class="tier-num-cell">${tier.tier_number}</div>
+            <div class="prices-row">${cells}</div>
+          </div>`;
+      }).join('');
+
+      // ── Bulk boxes ────────────────────────────────────────────
+      const bulkRow = document.getElementById('bulkRow');
+      bulkRow.innerHTML = bulkBoxes.map(box => `
+        <div class="bulk-box">
+          <div class="bulk-label">${box.label_line1}<br>${box.label_line2}</div>
+          <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">${box.half_oz_price}</span><span class="bulk-price-unit">½</span></span>
+          <span class="bulk-divider">|</span>
+          <span class="bulk-price-group"><sup>$</sup><span class="bulk-price-num">${box.oz_price}</span><span class="bulk-price-unit">oz</span></span>
+        </div>`).join('');
+
+      // ── Reveal app ────────────────────────────────────────────
+      document.getElementById('app-container').classList.add('loaded');
+
+      // ── Overlay slide-in logic ────────────────────────────────
+      const overlay   = document.getElementById('productOverlay');
+      const showTime  = settings.overlay_show_time?.value ?? 5.5;
+      let shown = false;
+
+      video.addEventListener('timeupdate', function () {
+        if (video.currentTime >= showTime && !shown) {
+          shown = true;
+          overlay.classList.add('visible');
+        }
+      });
+
+      video.addEventListener('ended', function () {
+        overlay.style.transition = 'none';
+        overlay.classList.remove('visible');
+        shown = false;
+
         requestAnimationFrame(() => {
-          overlay.style.transition = '';
-          video.currentTime = 0;
-          video.play();
+          requestAnimationFrame(() => {
+            overlay.style.transition = '';
+            video.currentTime = 0;
+            video.play();
+          });
         });
       });
-    });
 
-    video.play().catch(() => {
-      document.addEventListener('click', () => video.play(), { once: true });
-    });
+      video.play().catch(() => {
+        document.addEventListener('click', () => video.play(), { once: true });
+      });
+    }
+
+    init();
   </script>
   <script>
     if ('serviceWorker' in navigator) {
